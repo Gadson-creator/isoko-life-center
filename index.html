@@ -1,2185 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isoko Life Center | Health & Wellness</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/6.6.6/css/flag-icons.min.css">
-    
-    <style>
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-green: #2E7D32;
-            --dark-green: #1B5E20;
-            --light-green: #4CAF50;
-            --lighter-green: #E8F5E9;
-            --white: #ffffff;
-            --gray-light: #f8f9fa;
-            --gray: #6c757d;
-            --gray-dark: #343a40;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
-            --radius: 8px;
-            --radius-lg: 12px;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--gray-dark);
-            background-color: var(--white);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4, h5, h6 {
-            font-weight: 600;
-            line-height: 1.2;
-            color: var(--dark-green);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        p {
-            margin-bottom: 1rem;
-            color: var(--gray);
-        }
-
-        .highlight {
-            color: var(--primary-green);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 1rem;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            color: var(--gray);
-        }
-
-        /* Buttons */
-        .btn-primary, .btn-secondary, .btn-outline, .btn-login, .btn-register, .btn-add-to-cart {
-            padding: 12px 24px;
-            border-radius: var(--radius);
-            font-weight: 500;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-green);
-            color: var(--white);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--dark-green);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
-        }
-
-        .btn-secondary {
-            background-color: var(--white);
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--lighter-green);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary-green);
-            color: var(--white);
-        }
-
-        .btn-login {
-            background-color: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-        }
-
-        .btn-register {
-            background-color: var(--primary-green);
-            color: var(--white);
-        }
-
-        /* Language Switcher */
-        .language-switcher {
-            background-color: var(--dark-green);
-            padding: 8px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1100;
-        }
-
-        .language-options {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .lang-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .lang-btn:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .lang-btn.active {
-            background-color: var(--primary-green);
-            border-color: var(--primary-green);
-        }
-
-        .fi {
-            border-radius: 2px;
-            box-shadow: 0 0 1px rgba(0,0,0,0.5);
-        }
-
-        /* Navigation */
-        .navbar {
-            position: sticky;
-            top: 40px;
-            width: 100%;
-            background-color: var(--white);
-            box-shadow: var(--shadow);
-            z-index: 1000;
-            padding: 15px 0;
-        }
-
-        .navbar .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background-color: var(--primary-green);
-            color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .logo h2 {
-            font-size: 1.2rem;
-            margin: 0;
-            color: var(--dark-green);
-        }
-
-        .logo p {
-            font-size: 0.8rem;
-            margin: 0;
-            color: var(--gray);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--gray-dark);
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-green);
-        }
-
-        .nav-buttons {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 160px 0 80px;
-            background: linear-gradient(135deg, #E8F5E9 0%, #ffffff 50%, #FFF3E0 100%);
-        }
-
-        .hero .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--lighter-green);
-            color: var(--primary-green);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-
-        .hero-content h1 {
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-        }
-
-        .slogan {
-            font-size: 1.5rem;
-            color: var(--primary-green);
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-            min-height: 36px;
-        }
-
-        .description {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 3rem;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-
-        .feature {
-            text-align: center;
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background-color: var(--lighter-green);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            color: var(--primary-green);
-            font-size: 1.5rem;
-        }
-
-        .feature p {
-            font-weight: 500;
-            margin: 0;
-            color: var(--gray-dark);
-        }
-
-        .hero-image {
-            position: relative;
-        }
-
-        .image-placeholder {
-            height: 500px;
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            border-radius: var(--radius-lg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            padding: 2rem;
-            text-align: center;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .wellness-icon {
-            width: 120px;
-            height: 120px;
-            background-color: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            margin-bottom: 2rem;
-        }
-
-        /* Products Section */
-        .products {
-            padding: 80px 0;
-            background-color: var(--white);
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background-color: var(--white);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .product-badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            z-index: 1;
-        }
-
-        .bestseller {
-            background-color: #ffebee;
-            color: #c62828;
-        }
-
-        .new {
-            background-color: #e3f2fd;
-            color: #1565c0;
-        }
-
-        .premium {
-            background-color: #f3e5f5;
-            color: #7b1fa2;
-        }
-
-        .popular {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-        }
-
-        .product-image {
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            color: var(--white);
-        }
-
-        .product-1 {
-            background: linear-gradient(135deg, #4CAF50, #2E7D32);
-        }
-
-        .product-2 {
-            background: linear-gradient(135deg, #F06292, #D81B60);
-        }
-
-        .product-3 {
-            background: linear-gradient(135deg, #FFB74D, #F57C00);
-        }
-
-        .product-4 {
-            background: linear-gradient(135deg, #7986CB, #3949AB);
-        }
-
-        .product-details {
-            padding: 1.5rem;
-        }
-
-        .product-category {
-            display: inline-block;
-            background-color: var(--lighter-green);
-            color: var(--primary-green);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
-        }
-
-        .product-card h3 {
-            margin-bottom: 0.5rem;
-        }
-
-        .product-card p {
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            color: var(--gray);
-        }
-
-        .product-rating-price {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .rating {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            color: #FFC107;
-        }
-
-        .rating span {
-            color: var(--gray);
-            margin-left: 5px;
-        }
-
-        .price {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--dark-green);
-        }
-
-        .btn-add-to-cart {
-            width: 100%;
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 12px;
-            border-radius: var(--radius);
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-add-to-cart:hover {
-            background-color: var(--dark-green);
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background: linear-gradient(135deg, #ffffff, #E8F5E9);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .service-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-            color: var(--white);
-        }
-
-        .massage {
-            background: linear-gradient(135deg, #2196F3, #0D47A1);
-        }
-
-        .doctor {
-            background: linear-gradient(135deg, #4CAF50, #1B5E20);
-        }
-
-        .nutrition {
-            background: linear-gradient(135deg, #FF9800, #E65100);
-        }
-
-        .wellness {
-            background: linear-gradient(135deg, #9C27B0, #4A148C);
-        }
-
-        .service-card h3 {
-            margin-bottom: 1rem;
-        }
-
-        .service-card p {
-            margin-bottom: 1.5rem;
-        }
-
-        .service-link {
-            color: var(--primary-green);
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .service-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Business Section */
-        .business {
-            padding: 80px 0;
-            background-color: var(--white);
-        }
-
-        .business-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-        }
-
-        .benefits {
-            margin: 2rem 0;
-        }
-
-        .benefit {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .benefit-icon {
-            width: 50px;
-            height: 50px;
-            background-color: var(--lighter-green);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-green);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .stats-card {
-            background: linear-gradient(135deg, #E8F5E9, #ffffff);
-            padding: 2rem;
-            border-radius: var(--radius-lg);
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        .ussd-card {
-            background-color: var(--gray-dark);
-            color: var(--white);
-            padding: 2rem;
-            border-radius: var(--radius-lg);
-        }
-
-        .ussd-card h3 {
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-        }
-
-        .ussd-code {
-            background-color: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .code {
-            font-family: monospace;
-            font-size: 2rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-        }
-
-        .code-label {
-            color: #aaa;
-            font-size: 0.9rem;
-        }
-
-        .btn-try-ussd {
-            width: 100%;
-            background-color: var(--light-green);
-            color: var(--white);
-            padding: 12px;
-            border-radius: var(--radius);
-            border: none;
-            cursor: pointer;
-            font-weight: 500;
-            margin-top: 1rem;
-        }
-
-        .btn-try-ussd:hover {
-            background-color: var(--primary-green);
-        }
-
-        /* Footer */
-        .footer {
-            background-color: var(--gray-dark);
-            color: var(--white);
-            padding: 60px 0 30px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-logo h3 {
-            color: var(--white);
-            margin: 0;
-        }
-
-        .footer-logo p {
-            color: #aaa;
-            margin: 0;
-        }
-
-        .footer p {
-            color: #aaa;
-        }
-
-        .footer-col h4 {
-            color: var(--white);
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-col ul li a {
-            color: #aaa;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--white);
-        }
-
-        .contact-info li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .contact-info i {
-            color: var(--primary-green);
-            margin-top: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background-color: var(--primary-green);
-        }
-
-        .newsletter-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .newsletter-form input {
-            padding: 12px 16px;
-            border-radius: var(--radius);
-            border: 1px solid #555;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--white);
-        }
-
-        .newsletter-form input::placeholder {
-            color: #999;
-        }
-
-        .btn-subscribe {
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 12px;
-            border-radius: var(--radius);
-            border: none;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .btn-subscribe:hover {
-            background-color: var(--dark-green);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #555;
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-bottom p {
-            color: #aaa;
-            margin: 0;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .footer-links a {
-            color: #aaa;
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: var(--white);
-        }
-
-        /* WhatsApp Button */
-        .whatsapp-button {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background-color: #25D366;
-            color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            text-decoration: none;
-            box-shadow: var(--shadow-lg);
-            z-index: 1000;
-            transition: transform 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-
-        .whatsapp-button:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-            }
-        }
-
-        /* Language Toast Notification */
-        .lang-toast {
-            position: fixed;
-            bottom: 100px;
-            right: 30px;
-            background: var(--dark-green);
-            color: white;
-            padding: 12px 20px;
-            border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 2000;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-
-        .lang-toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .lang-toast i {
-            font-size: 1.2rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .hero .container,
-            .business-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-            
-            h1 {
-                font-size: 2.2rem;
-            }
-            
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .menu-toggle {
-                display: block;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-            }
-            
-            .btn-primary, .btn-secondary, .btn-outline {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .features {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .footer-links {
-                justify-content: center;
-            }
-            
-            .lang-toast {
-                bottom: 80px;
-                right: 20px;
-                left: 20px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .container {
-                padding: 0 15px;
-            }
-            
-            h1 {
-                font-size: 1.8rem;
-            }
-            
-            h2 {
-                font-size: 1.5rem;
-            }
-            
-            .hero {
-                padding: 140px 0 60px;
-            }
-            
-            .products, .services, .business {
-                padding: 60px 0;
-            }
-            
-            .language-options {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .lang-btn span:nth-child(2) {
-                display: none; /* Hide text on very small screens */
-            }
-            
-            .lang-btn {
-                padding: 4px 8px;
-            }
-            
-            .navbar {
-                top: 28px;
-            }
-        }
-
-        /* RTL Support for languages that need it */
-        [dir="rtl"] .hero-content,
-        [dir="rtl"] .product-details,
-        [dir="rtl"] .service-card,
-        [dir="rtl"] .business-text,
-        [dir="rtl"] .footer-col {
-            text-align: right;
-        }
-
-        [dir="rtl"] .features,
-        [dir="rtl"] .product-rating-price,
-        [dir="rtl"] .benefit,
-        [dir="rtl"] .stats-grid,
-        [dir="rtl"] .contact-info li {
-            direction: rtl;
-        }
-
-        [dir="rtl"] .service-link i,
-        [dir="rtl"] .btn-primary i,
-        [dir="rtl"] .btn-secondary i,
-        [dir="rtl"] .btn-outline i {
-            transform: rotate(180deg);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InzuLink · Full Stack Demo</title>
+  <!-- Google Fonts, Font Awesome, Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode { background: #0f172a; color: #eef3f9; }
+    .glass {
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+    }
+    .dark-mode .glass { background: rgba(15,23,42,0.5); border-color: rgba(255,255,255,0.05); }
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px -8px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+    .dark-mode .card { background: #1e293b; box-shadow: 0 12px 30px -8px rgba(0,0,0,0.5); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -12px rgba(0,0,0,0.12); }
+    .btn {
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      background: linear-gradient(145deg, #0f8a5f, #0b6b4a);
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px #0f8a5f50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn:hover { transform: scale(1.02); box-shadow: 0 12px 28px -8px #0f8a5f70; }
+    .btn-outline { background: transparent; border: 1.5px solid currentColor; color: #0f8a5f; box-shadow: none; }
+    .btn-secondary { background: linear-gradient(145deg, #2563eb, #1d4ed8); }
+    .btn-danger { background: linear-gradient(145deg, #ef4444, #dc2626); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: 1fr; } }
+    .hero {
+      background: radial-gradient(circle at 10% 20%, rgba(15,138,95,0.12), transparent 70%);
+      padding: 5rem 0 3rem;
+    }
+    .hero h1 { font-size: 4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero .highlight { background: linear-gradient(135deg, #0f8a5f, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-number { font-size: 2.8rem; font-weight: 700; }
+    .search-box {
+      background: white;
+      border-radius: 80px;
+      padding: 0.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .dark-mode .search-box { background: #1e293b; }
+    .search-box select, .search-box input {
+      border: none;
+      padding: 1rem 1.2rem;
+      border-radius: 40px;
+      background: #f1f5f9;
+      font-size: 0.95rem;
+      flex: 1 1 140px;
+    }
+    .dark-mode .search-box select, .dark-mode .search-box input { background: #334155; color: white; }
+    .house-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 24px; }
+    .house-card .price { font-size: 1.6rem; font-weight: 700; color: #0f8a5f; }
+    .stat-card { padding: 1.5rem; border-radius: 28px; }
+    .stat-card .icon { font-size: 2.2rem; opacity: 0.7; }
+    .badge { background: #0f8a5f; color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.7rem; letter-spacing: 0.03em; }
+    .badge-blue { background: #2563eb; }
+    .badge-amber { background: #f59e0b; }
+    .badge-red { background: #ef4444; }
+    .timeline-dot { width: 12px; height: 12px; border-radius: 12px; display: inline-block; }
+    .map-svg { background: #d9e2ef; border-radius: 32px; height: 260px; display: flex; align-items: center; justify-content: center; color: #0f8a5f; font-weight: 500; cursor: pointer; }
+    .dark-mode .map-svg { background: #1e293b; color: #6ee7b7; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 3rem 0; }
+    .dark-mode footer { background: #020617; }
+    .floating-reminder { position:fixed; bottom:20px; right:20px; z-index:999; cursor:pointer; }
+    /* Modal */
+    .modal-overlay {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; opacity:0; pointer-events:none; transition:opacity 0.3s;
+    }
+    .modal-overlay.active { opacity:1; pointer-events:auto; }
+    .modal-box {
+      background: white; border-radius: 40px; max-width: 600px; width: 90%;
+      padding: 2rem; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.3);
+      transform: scale(0.95); transition:transform 0.3s; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.active .modal-box { transform: scale(1); }
+    .dark-mode .modal-box { background: #1e293b; }
+    .modal-box .close { float:right; background:none; border:none; font-size:1.8rem; cursor:pointer; color:#94a3b8; }
+    .modal-box input, .modal-box select, .modal-box textarea {
+      width: 100%; padding: 0.8rem; border-radius: 40px; border: 1px solid #e2e8f0;
+      margin: 0.5rem 0; font-family: inherit;
+    }
+    .dark-mode .modal-box input, .dark-mode .modal-box select, .dark-mode .modal-box textarea {
+      background: #334155; color: white; border-color: #475569;
+    }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: white; padding: 1rem 2rem;
+      border-radius: 60px; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      z-index: 2000; opacity: 0; transition: opacity 0.3s, bottom 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; bottom: 100px; pointer-events: auto; }
+    .toast.success { background: #0f8a5f; }
+    .toast.error { background: #ef4444; }
+    /* Tabs */
+    .tab-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+    .tab-btn { background: none; border: none; padding: 0.6rem 1.5rem; border-radius: 40px; font-weight: 500; cursor: pointer; }
+    .tab-btn.active { background: #0f8a5f; color: white; }
+    .dark-mode .tab-bar { border-color: #2d4057; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-    <!-- Language Switcher -->
-    <div class="language-switcher">
-        <div class="container">
-            <div class="language-options">
-                <button class="lang-btn active" data-lang="en">
-                    <span class="fi fi-gb"></span> English
-                </button>
-                <button class="lang-btn" data-lang="fr">
-                    <span class="fi fi-fr"></span> Français
-                </button>
-                <button class="lang-btn" data-lang="rw">
-                    <span class="fi fi-rw"></span> Kinyarwanda
-                </button>
-            </div>
-        </div>
+  <!-- ===== NAV ===== -->
+  <nav class="container" style="display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; flex-wrap:wrap;">
+    <div style="font-weight:700; font-size:1.6rem; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-home" style="color:#0f8a5f;"></i> InzuLink
     </div>
+    <div style="display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap;">
+      <a href="#" style="text-decoration:none; color:inherit;" onclick="showDashboard()">Dashboard</a>
+      <a href="#" style="text-decoration:none; color:inherit;" onclick="document.querySelector('#houseGrid').scrollIntoView({behavior:'smooth'})">Properties</a>
+      <button class="btn" style="padding:0.4rem 1.2rem;" onclick="showModal('signin')"><i class="fas fa-user"></i> Sign in</button>
+      <button id="darkModeToggle" class="btn-outline btn" style="padding:0.4rem 1rem;"><i class="fas fa-moon"></i></button>
+    </div>
+  </nav>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <div class="logo-icon">IL</div>
-                <div>
-                    <h2 data-i18n="company_name">Isoko Life</h2>
-                    <p data-i18n="company_tag">Center Ltd</p>
-                </div>
-            </div>
-            
-            <div class="nav-links">
-                <a href="#home" data-i18n="nav_home">Home</a>
-                <a href="#products" data-i18n="nav_products">Products</a>
-                <a href="#services" data-i18n="nav_services">Services</a>
-                <a href="#doctor" data-i18n="nav_doctor">Doctor</a>
-                <a href="#business" data-i18n="nav_business">Business</a>
-                <a href="#contact" data-i18n="nav_contact">Contact</a>
-            </div>
-            
-            <div class="nav-buttons">
-                <button class="btn-login" data-i18n="btn_login">Login</button>
-                <button class="btn-register" data-i18n="btn_register">Register</button>
-                <div class="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container" style="display:grid; gap:2rem; grid-template-columns:1fr 1fr; align-items:center;">
+      <div>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem;"><span class="badge badge-blue"><i class="fas fa-bolt"></i> Smart Rental</span></div>
+        <h1>Rwanda's <span class="highlight">Intelligent</span> Rental Platform</h1>
+        <p style="font-size:1.2rem; color:#475569; margin:1.2rem 0 2rem;">Full-stack demo: property management, payments, maintenance & more.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button class="btn" onclick="startTour()"><i class="fas fa-rocket"></i> Start demo tour</button>
+          <button class="btn btn-outline" onclick="document.querySelector('.search-box').scrollIntoView({behavior:'smooth'})"><i class="fas fa-search"></i> Explore</button>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="tag">
-                    <i class="fas fa-award"></i>
-                    <span data-i18n="hero_trusted">Trusted by 10,000+ Customers</span>
-                </span>
-                
-                <h1 data-i18n="hero_title">Transform Your <span class="highlight" data-i18n="hero_title_highlight">Health & Wellness</span> Journey</h1>
-                
-                <p class="slogan" data-i18n="slogan1">Revolutionizing Health & Wellness</p>
-                
-                <p class="description" data-i18n="hero_description">
-                    Discover premium supplements, herbal remedies, innovative cosmetics, 
-                    and professional wellness services through our global direct selling network.
-                </p>
-                
-                <div class="hero-buttons">
-                    <button class="btn-primary" data-i18n="btn_join">Join Now <i class="fas fa-arrow-right"></i></button>
-                    <button class="btn-secondary" data-i18n="btn_products">View Products</button>
-                    <button class="btn-outline" data-i18n="btn_doctor">Book Doctor</button>
-                </div>
-                
-                <div class="features">
-                    <div class="feature">
-                        <div class="feature-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <p data-i18n="feature_quality">Certified Quality</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">
-                            <i class="fas fa-truck"></i>
-                        </div>
-                        <p data-i18n="feature_shipping">Free Shipping</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">
-                            <i class="fas fa-medal"></i>
-                        </div>
-                        <p data-i18n="feature_guarantee">Money Back Guarantee</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="hero-image">
-                <div class="image-placeholder">
-                    <div class="wellness-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3 data-i18n="hero_image_title">Natural Wellness</h3>
-                    <p data-i18n="hero_image_subtitle">Premium quality supplements & services</p>
-                </div>
-            </div>
+        <div style="display:flex; gap:2rem; margin-top:2.5rem;">
+          <div><span class="stat-number" id="statProperties">2.4K+</span> <span style="color:#64748b;">Properties</span></div>
+          <div><span class="stat-number" id="statTenants">1.8K</span> <span style="color:#64748b;">Active tenants</span></div>
+          <div><span class="stat-number" id="statRevenue">₣ 8.2B</span> <span style="color:#64748b;">Managed</span></div>
         </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="products" class="products">
-        <div class="container">
-            <h2 class="section-title" data-i18n="products_title">Featured Products</h2>
-            <p class="section-subtitle" data-i18n="products_subtitle">
-                Discover our premium selection of health supplements, cosmetics, and wellness products
-            </p>
-            
-            <div class="product-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-badge bestseller" data-i18n="badge_bestseller">Best Seller</div>
-                    <div class="product-image product-1">
-                        <i class="fas fa-capsules"></i>
-                    </div>
-                    <div class="product-details">
-                        <span class="product-category" data-i18n="category_supplement">Supplement</span>
-                        <h3 data-i18n="product1_name">Immune Booster Pro</h3>
-                        <p data-i18n="product1_desc">Advanced formula for immune system support</p>
-                        <div class="product-rating-price">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                                <span>4.8</span>
-                            </div>
-                            <div class="price">$49.99</div>
-                        </div>
-                        <button class="btn-add-to-cart">
-                            <i class="fas fa-shopping-cart"></i> <span data-i18n="btn_add_to_cart">Add to Cart</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-badge new" data-i18n="badge_new">New</div>
-                    <div class="product-image product-2">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <div class="product-details">
-                        <span class="product-category" data-i18n="category_cosmetic">Cosmetic</span>
-                        <h3 data-i18n="product2_name">Herbal Glow Cream</h3>
-                        <p data-i18n="product2_desc">Natural anti-aging facial cream</p>
-                        <div class="product-rating-price">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="far fa-star"></i>
-                                <span>4.6</span>
-                            </div>
-                            <div class="price">$34.99</div>
-                        </div>
-                        <button class="btn-add-to-cart">
-                            <i class="fas fa-shopping-cart"></i> <span data-i18n="btn_add_to_cart">Add to Cart</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-badge premium" data-i18n="badge_premium">Premium</div>
-                    <div class="product-image product-3">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <div class="product-details">
-                        <span class="product-category" data-i18n="category_supplement">Supplement</span>
-                        <h3 data-i18n="product3_name">Energy Vitality Capsules</h3>
-                        <p data-i18n="product3_desc">Sustained energy and vitality support</p>
-                        <div class="product-rating-price">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <span>4.9</span>
-                            </div>
-                            <div class="price">$59.99</div>
-                        </div>
-                        <button class="btn-add-to-cart">
-                            <i class="fas fa-shopping-cart"></i> <span data-i18n="btn_add_to_cart">Add to Cart</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-badge popular" data-i18n="badge_popular">Popular</div>
-                    <div class="product-image product-4">
-                        <i class="fas fa-hands"></i>
-                    </div>
-                    <div class="product-details">
-                        <span class="product-category" data-i18n="category_wellness">Wellness</span>
-                        <h3 data-i18n="product4_name">Wellness Massage Oil</h3>
-                        <p data-i18n="product4_desc">Therapeutic massage oil blend</p>
-                        <div class="product-rating-price">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                                <span>4.7</span>
-                            </div>
-                            <div class="price">$29.99</div>
-                        </div>
-                        <button class="btn-add-to-cart">
-                            <i class="fas fa-shopping-cart"></i> <span data-i18n="btn_add_to_cart">Add to Cart</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div style="background: radial-gradient(circle at 30% 40%, #0f8a5f22, transparent 70%); padding:2rem; border-radius:48px; text-align:center;">
+        <i class="fas fa-building" style="font-size:8rem; color:#0f8a5f; opacity:0.3;"></i>
+        <div style="display:flex; justify-content:center; gap:0.8rem; margin-top:1rem;">
+          <span class="card" style="padding:0.6rem 1.4rem; background:rgba(255,255,255,0.5); backdrop-filter:blur(8px);"><i class="fas fa-check-circle" style="color:#10b981;"></i> Verified</span>
+          <span class="card" style="padding:0.6rem 1.4rem; background:rgba(255,255,255,0.5); backdrop-filter:blur(8px);"><i class="fas fa-shield-alt"></i> Secure</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title" data-i18n="services_title">Health & Wellness Services</h2>
-            <p class="section-subtitle" data-i18n="services_subtitle">
-                Comprehensive healthcare services designed for your complete wellbeing
-            </p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon massage">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <h3 data-i18n="service1_title">Massage Therapy</h3>
-                    <p data-i18n="service1_desc">Professional therapeutic massage services for relaxation and healing</p>
-                    <a href="#" class="service-link">
-                        <span data-i18n="btn_learn_more">Learn More</span> <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon doctor">
-                        <i class="fas fa-user-md"></i>
-                    </div>
-                    <h3 data-i18n="service2_title">Doctor Consultation</h3>
-                    <p data-i18n="service2_desc">Book appointments with certified healthcare professionals</p>
-                    <a href="#" class="service-link">
-                        <span data-i18n="btn_learn_more">Learn More</span> <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon nutrition">
-                        <i class="fas fa-apple-alt"></i>
-                    </div>
-                    <h3 data-i18n="service3_title">Nutrition Support</h3>
-                    <p data-i18n="service3_desc">Personalized nutrition plans and dietary guidance</p>
-                    <a href="#" class="service-link">
-                        <span data-i18n="btn_learn_more">Learn More</span> <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon wellness">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 data-i18n="service4_title">Wellness Programs</h3>
-                    <p data-i18n="service4_desc">Comprehensive wellness programs for holistic health</p>
-                    <a href="#" class="service-link">
-                        <span data-i18n="btn_learn_more">Learn More</span> <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
+  <!-- ===== SEARCH ===== -->
+  <section style="padding:1rem 0 0;">
+    <div class="container">
+      <div class="search-box" id="searchBox">
+        <select id="province"><option value="">Province</option></select>
+        <select id="district"><option value="">District</option></select>
+        <select id="sector"><option value="">Sector</option></select>
+        <select id="cell"><option value="">Cell</option></select>
+        <button class="btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOUSE CARDS ===== -->
+  <section>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:2rem;">
+        <h2 style="font-weight:600;">Available properties</h2>
+        <span style="color:#0f8a5f; cursor:pointer;" onclick="showModal('properties')">View all <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="grid-3" id="houseGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section style="background:#f1f5f9; padding:3rem 0;" id="dashboardSection">
+    <div class="container">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('landlord')">Landlord</button>
+        <button class="tab-btn" onclick="switchTab('tenant')">Tenant</button>
+        <button class="tab-btn" onclick="switchTab('admin')">Admin</button>
+      </div>
+      <!-- Landlord Dashboard -->
+      <div id="landlordTab">
+        <h2 style="font-weight:600; margin-bottom:1.5rem;"><i class="fas fa-chart-line"></i> Landlord Dashboard</h2>
+        <div class="grid-4" id="statsGrid">
+          <div class="card stat-card"><i class="fas fa-building icon"></i> <div><span class="stat-number" id="totalHouses">0</span> <span style="color:#64748b;">Total</span></div></div>
+          <div class="card stat-card"><i class="fas fa-user-check icon"></i> <div><span class="stat-number" id="occupiedHouses">0</span> <span style="color:#64748b;">Occupied</span></div></div>
+          <div class="card stat-card"><i class="fas fa-user-slash icon"></i> <div><span class="stat-number" id="vacantHouses">0</span> <span style="color:#64748b;">Vacant</span></div></div>
+          <div class="card stat-card"><i class="fas fa-coins icon"></i> <div><span class="stat-number" id="monthlyRevenue">₣0</span> <span style="color:#64748b;">Monthly</span></div></div>
         </div>
-    </section>
-
-    <!-- Business Opportunity -->
-    <section id="business" class="business">
-        <div class="container">
-            <div class="business-content">
-                <div class="business-text">
-                    <span class="tag">
-                        <i class="fas fa-chart-line"></i>
-                        <span data-i18n="business_tag">Business Opportunity</span>
-                    </span>
-                    <h2 data-i18n="business_title">Build Your <span class="highlight" data-i18n="business_title_highlight">Successful Business</span> With Us</h2>
-                    <p data-i18n="business_description">
-                        Join our direct selling network and earn while promoting health and wellness. 
-                        We provide comprehensive training, marketing support, and a proven business model.
-                    </p>
-                    
-                    <div class="benefits">
-                        <div class="benefit">
-                            <div class="benefit-icon">
-                                <i class="fas fa-dollar-sign"></i>
-                            </div>
-                            <div>
-                                <h4 data-i18n="benefit1_title">High Earning Potential</h4>
-                                <p data-i18n="benefit1_desc">Unlimited income through commissions and bonuses</p>
-                            </div>
-                        </div>
-                        <div class="benefit">
-                            <div class="benefit-icon">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div>
-                                <h4 data-i18n="benefit2_title">Build Your Network</h4>
-                                <p data-i18n="benefit2_desc">Create your own team and earn from their success</p>
-                            </div>
-                        </div>
-                        <div class="benefit">
-                            <div class="benefit-icon">
-                                <i class="fas fa-award"></i>
-                            </div>
-                            <div>
-                                <h4 data-i18n="benefit3_title">Recognition & Rewards</h4>
-                                <p data-i18n="benefit3_desc">Achieve milestones and get rewarded</p>
-                            </div>
-                        </div>
-                        <div class="benefit">
-                            <div class="benefit-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div>
-                                <h4 data-i18n="benefit4_title">Flexible Schedule</h4>
-                                <p data-i18n="benefit4_desc">Work from anywhere, set your own hours</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <button class="btn-primary" data-i18n="btn_learn_earning">
-                        Learn More About Earning <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-                
-                <div class="business-stats">
-                    <div class="stats-card">
-                        <h3 data-i18n="stats_title">Our Network Success</h3>
-                        <div class="stats-grid">
-                            <div class="stat">
-                                <div class="stat-number">5,000+</div>
-                                <div class="stat-label" data-i18n="stat1_label">Active Partners</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-number">$1M+</div>
-                                <div class="stat-label" data-i18n="stat2_label">Total Payouts</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-number">15+</div>
-                                <div class="stat-label" data-i18n="stat3_label">Countries</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-number">24/7</div>
-                                <div class="stat-label" data-i18n="stat4_label">Support</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="ussd-card">
-                        <h3><i class="fas fa-mobile-alt"></i> <span data-i18n="ussd_title">Quick Access via USSD</span></h3>
-                        <div class="ussd-code">
-                            <div class="code">*123#</div>
-                            <div class="code-label" data-i18n="ussd_label">Main Menu</div>
-                        </div>
-                        <p data-i18n="ussd_description">
-                            Order products, book services, and manage your account directly from your phone
-                        </p>
-                        <button class="btn-try-ussd" data-i18n="btn_try_now">Try Now</button>
-                    </div>
-                </div>
-            </div>
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:2rem; margin-top:2rem;">
+          <div class="card"><canvas id="incomeChart" height="120"></canvas></div>
+          <div class="card"><canvas id="occupancyChart" height="120"></canvas></div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact" class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <div class="logo-icon">IL</div>
-                        <div>
-                            <h3 data-i18n="company_name">Isoko Life Center</h3>
-                            <p data-i18n="company_tag">Ltd</p>
-                        </div>
-                    </div>
-                    <p data-i18n="footer_description">
-                        Revolutionizing health & wellness through premium products, 
-                        innovative solutions, and a global direct selling network.
-                    </p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 data-i18n="footer_links">Quick Links</h4>
-                    <ul>
-                        <li><a href="#home" data-i18n="nav_home">Home</a></li>
-                        <li><a href="#products" data-i18n="nav_products">Products</a></li>
-                        <li><a href="#services" data-i18n="nav_services">Services</a></li>
-                        <li><a href="#doctor" data-i18n="nav_doctor">Doctor Consultation</a></li>
-                        <li><a href="#business" data-i18n="nav_business">Business Opportunity</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 data-i18n="footer_contact">Contact Us</h4>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span data-i18n="contact_address">Remera, Kanombe Kucyamitsingi KN5Road</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+250 788 333 339</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i> 
-                            <span>info@isokolifecenter.com</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 data-i18n="footer_newsletter">Newsletter</h4>
-                    <p data-i18n="newsletter_description">Subscribe to our newsletter for health tips and updates.</p>
-                    <form class="newsletter-form">
-                        <input type="email" placeholder="" data-i18n="placeholder_email" required>
-                        <button type="submit" class="btn-subscribe" data-i18n="btn_subscribe">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> <span data-i18n="company_name">Isoko Life Center</span> <span data-i18n="company_tag">Ltd</span>. <span data-i18n="footer_rights">All rights reserved.</span></p>
-                <div class="footer-links">
-                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
-                    <a href="#" data-i18n="footer_terms">Terms of Service</a>
-                    <a href="#" data-i18n="footer_cookies">Cookie Policy</a>
-                </div>
-            </div>
+        <div class="grid-2" style="margin-top:2rem;">
+          <div class="card"><h4>Recent tenants</h4><div>• Jean Paul (Kigali Villa) · paid</div><div>• Marie A. (Green Estate) · pending</div><div>• David K. (Lake Kivu) · paid</div></div>
+          <div class="card"><h4>Quick actions</h4><button class="btn" onclick="showModal('addProperty')">+ Add property</button> <button class="btn btn-secondary" onclick="showModal('payment')">Collect rent</button></div>
         </div>
-    </footer>
+      </div>
+      <!-- Tenant Dashboard -->
+      <div id="tenantTab" class="hidden">
+        <h2 style="font-weight:600; margin-bottom:1.5rem;"><i class="fas fa-user"></i> Tenant Dashboard</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Current lease</h4><p><strong>Kigali Villa</strong> · ₣1,200,000/mo</p><p>Lease ends: Dec 2026</p><div class="badge" style="background:#10b981;">Active</div></div>
+          <div class="card"><h4>Next payment</h4><p>Due: Aug 10, 2026</p><p>Amount: ₣1,200,000</p><button class="btn" onclick="showModal('payment')">Pay now</button></div>
+        </div>
+        <div class="grid-3" style="margin-top:1.5rem;">
+          <div class="card"><h4>Payment history</h4><div>• Jul 10 · ₣1,200,000 ✓</div><div>• Jun 10 · ₣1,200,000 ✓</div><div>• May 10 · ₣1,200,000 ✓</div></div>
+          <div class="card"><h4>Maintenance</h4><div><span class="timeline-dot" style="background:#f59e0b;"></span> Plumbing · in progress</div><button class="btn" style="margin-top:1rem;" onclick="showModal('maintenance')">New request</button></div>
+          <div class="card"><h4>Documents</h4><div>📄 Lease agreement</div><div>📄 Payment receipts</div><button class="btn btn-outline" onclick="showToast('Downloading...')">Download</button></div>
+        </div>
+      </div>
+      <!-- Admin Dashboard -->
+      <div id="adminTab" class="hidden">
+        <h2 style="font-weight:600; margin-bottom:1.5rem;"><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+        <div class="grid-3">
+          <div class="card"><h4>System status</h4><div>✅ All systems operational</div><div>👥 156 users online</div><div>🏠 42 properties</div></div>
+          <div class="card"><h4>Recent activity</h4><div>• New tenant signed</div><div>• Payment processed</div><div>• Maintenance completed</div></div>
+          <div class="card"><h4>Reports</h4><button class="btn" onclick="showToast('Generating report...')">Export PDF</button> <button class="btn btn-secondary" onclick="showToast('Exporting Excel...')">Export Excel</button></div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;"><h4>Audit log</h4><div>• 10:32 AM · Admin logged in</div><div>• 09:15 AM · Property updated</div><div>• 08:45 AM · Payment verified</div></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-button">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+  <!-- ===== FUTURE INTEGRATIONS ===== -->
+  <section>
+    <div class="container">
+      <h2 style="font-weight:600; margin-bottom:0.5rem;"><i class="fas fa-satellite-dish"></i> Future integrations</h2>
+      <p style="color:#64748b; margin-bottom:2rem;">Concepts for future development — not yet operational</p>
+      <div class="grid-3" id="integrationGrid">
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-id-card" style="font-size:2rem; color:#0f8a5f;"></i> <h4>National ID</h4> <span class="badge">Concept</span></div>
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-mobile-alt" style="font-size:2rem; color:#0f8a5f;"></i> <h4>MTN / Airtel Money</h4> <span class="badge">Concept</span></div>
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-university" style="font-size:2rem; color:#0f8a5f;"></i> <h4>Bank of Kigali · Equity</h4> <span class="badge">Concept</span></div>
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-credit-card" style="font-size:2rem; color:#0f8a5f;"></i> <h4>Visa · Mastercard</h4> <span class="badge">Concept</span></div>
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-file-signature" style="font-size:2rem; color:#0f8a5f;"></i> <h4>Digital signatures</h4> <span class="badge">Concept</span></div>
+        <div class="card" onclick="showModal('integration')"><i class="fas fa-robot" style="font-size:2rem; color:#0f8a5f;"></i> <h4>AI Assistant</h4> <span class="badge">Concept</span></div>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        // Translation Data
-        const translations = {
-            en: {
-                // Navigation
-                "company_name": "Isoko Life",
-                "company_tag": "Center Ltd",
-                "nav_home": "Home",
-                "nav_products": "Products",
-                "nav_services": "Services",
-                "nav_doctor": "Doctor",
-                "nav_business": "Business",
-                "nav_contact": "Contact",
-                
-                // Buttons
-                "btn_login": "Login",
-                "btn_register": "Register",
-                "btn_join": "Join Now",
-                "btn_products": "View Products",
-                "btn_doctor": "Book Doctor",
-                "btn_add_to_cart": "Add to Cart",
-                "btn_learn_more": "Learn More",
-                "btn_learn_earning": "Learn More About Earning",
-                "btn_try_now": "Try Now",
-                "btn_subscribe": "Subscribe",
-                
-                // Hero Section
-                "hero_trusted": "Trusted by 10,000+ Customers",
-                "hero_title": "Transform Your ",
-                "hero_title_highlight": "Health & Wellness",
-                "hero_title_suffix": " Journey",
-                "hero_description": "Discover premium supplements, herbal remedies, innovative cosmetics, and professional wellness services through our global direct selling network.",
-                "feature_quality": "Certified Quality",
-                "feature_shipping": "Free Shipping",
-                "feature_guarantee": "Money Back Guarantee",
-                "hero_image_title": "Natural Wellness",
-                "hero_image_subtitle": "Premium quality supplements & services",
-                
-                // Slogans (for rotation)
-                "slogan1": "Revolutionizing Health & Wellness",
-                "slogan2": "Premium Supplements for Better Living",
-                "slogan3": "Your Path to Natural Wellness",
-                "slogan4": "Innovation in Every Product",
-                
-                // Products
-                "products_title": "Featured Products",
-                "products_subtitle": "Discover our premium selection of health supplements, cosmetics, and wellness products",
-                "category_supplement": "Supplement",
-                "category_cosmetic": "Cosmetic",
-                "category_wellness": "Wellness",
-                
-                // Badges
-                "badge_bestseller": "Best Seller",
-                "badge_new": "New",
-                "badge_premium": "Premium",
-                "badge_popular": "Popular",
-                
-                // Product Names & Descriptions
-                "product1_name": "Immune Booster Pro",
-                "product1_desc": "Advanced formula for immune system support",
-                "product2_name": "Herbal Glow Cream",
-                "product2_desc": "Natural anti-aging facial cream",
-                "product3_name": "Energy Vitality Capsules",
-                "product3_desc": "Sustained energy and vitality support",
-                "product4_name": "Wellness Massage Oil",
-                "product4_desc": "Therapeutic massage oil blend",
-                
-                // Services
-                "services_title": "Health & Wellness Services",
-                "services_subtitle": "Comprehensive healthcare services designed for your complete wellbeing",
-                "service1_title": "Massage Therapy",
-                "service1_desc": "Professional therapeutic massage services for relaxation and healing",
-                "service2_title": "Doctor Consultation",
-                "service2_desc": "Book appointments with certified healthcare professionals",
-                "service3_title": "Nutrition Support",
-                "service3_desc": "Personalized nutrition plans and dietary guidance",
-                "service4_title": "Wellness Programs",
-                "service4_desc": "Comprehensive wellness programs for holistic health",
-                
-                // Business
-                "business_tag": "Business Opportunity",
-                "business_title": "Build Your ",
-                "business_title_highlight": "Successful Business",
-                "business_title_suffix": " With Us",
-                "business_description": "Join our direct selling network and earn while promoting health and wellness. We provide comprehensive training, marketing support, and a proven business model.",
-                
-                // Benefits
-                "benefit1_title": "High Earning Potential",
-                "benefit1_desc": "Unlimited income through commissions and bonuses",
-                "benefit2_title": "Build Your Network",
-                "benefit2_desc": "Create your own team and earn from their success",
-                "benefit3_title": "Recognition & Rewards",
-                "benefit3_desc": "Achieve milestones and get rewarded",
-                "benefit4_title": "Flexible Schedule",
-                "benefit4_desc": "Work from anywhere, set your own hours",
-                
-                // Stats
-                "stats_title": "Our Network Success",
-                "stat1_label": "Active Partners",
-                "stat2_label": "Total Payouts",
-                "stat3_label": "Countries",
-                "stat4_label": "Support",
-                
-                // USSD
-                "ussd_title": "Quick Access via USSD",
-                "ussd_label": "Main Menu",
-                "ussd_description": "Order products, book services, and manage your account directly from your phone",
-                
-                // Footer
-                "footer_description": "Revolutionizing health & wellness through premium products, innovative solutions, and a global direct selling network.",
-                "footer_links": "Quick Links",
-                "footer_contact": "Contact Us",
-                "footer_newsletter": "Newsletter",
-                "newsletter_description": "Subscribe to our newsletter for health tips and updates.",
-                "contact_address": "123 Wellness Street, Health City, HC 12345",
-                "placeholder_email": "Your email",
-                "footer_rights": "All rights reserved.",
-                "footer_privacy": "Privacy Policy",
-                "footer_terms": "Terms of Service",
-                "footer_cookies": "Cookie Policy"
-            },
-            
-            fr: {
-                // Navigation
-                "company_name": "Isoko Life",
-                "company_tag": "Centre Ltée",
-                "nav_home": "Accueil",
-                "nav_products": "Produits",
-                "nav_services": "Services",
-                "nav_doctor": "Docteur",
-                "nav_business": "Affaires",
-                "nav_contact": "Contact",
-                
-                // Buttons
-                "btn_login": "Connexion",
-                "btn_register": "S'inscrire",
-                "btn_join": "Rejoindre",
-                "btn_products": "Voir Produits",
-                "btn_doctor": "Réserver Docteur",
-                "btn_add_to_cart": "Ajouter au Panier",
-                "btn_learn_more": "En Savoir Plus",
-                "btn_learn_earning": "En Savoir Plus sur les Gains",
-                "btn_try_now": "Essayer",
-                "btn_subscribe": "S'abonner",
-                
-                // Hero Section
-                "hero_trusted": "De confiance pour 10 000+ Clients",
-                "hero_title": "Transformez Votre ",
-                "hero_title_highlight": "Santé & Bien-être",
-                "hero_title_suffix": " Parcours",
-                "hero_description": "Découvrez des suppléments premium, des remèdes à base de plantes, des cosmétiques innovants et des services de bien-être professionnels via notre réseau de vente directe mondial.",
-                "feature_quality": "Qualité Certifiée",
-                "feature_shipping": "Livraison Gratuite",
-                "feature_guarantee": "Garantie Remboursement",
-                "hero_image_title": "Bien-être Naturel",
-                "hero_image_subtitle": "Suppléments & services de qualité premium",
-                
-                // Slogans
-                "slogan1": "Révolutionner la Santé & le Bien-être",
-                "slogan2": "Suppléments Premium pour une Meilleure Vie",
-                "slogan3": "Votre Chemin vers le Bien-être Naturel",
-                "slogan4": "Innovation dans Chaque Produit",
-                
-                // Products
-                "products_title": "Produits en Vedette",
-                "products_subtitle": "Découvrez notre sélection premium de suppléments santé, cosmétiques et produits de bien-être",
-                "category_supplement": "Supplément",
-                "category_cosmetic": "Cosmétique",
-                "category_wellness": "Bien-être",
-                
-                // Badges
-                "badge_bestseller": "Meilleure Vente",
-                "badge_new": "Nouveau",
-                "badge_premium": "Premium",
-                "badge_popular": "Populaire",
-                
-                // Product Names & Descriptions
-                "product1_name": "Booster Immunitaire Pro",
-                "product1_desc": "Formule avancée pour soutenir le système immunitaire",
-                "product2_name": "Crème Éclat Herbale",
-                "product2_desc": "Crème faciale anti-âge naturelle",
-                "product3_name": "Capsules Énergie Vitalité",
-                "product3_desc": "Soutien énergétique et vitalité durable",
-                "product4_name": "Huile de Massage Bien-être",
-                "product4_desc": "Mélange d'huiles de massage thérapeutique",
-                
-                // Services
-                "services_title": "Services de Santé & Bien-être",
-                "services_subtitle": "Services de santé complets conçus pour votre bien-être total",
-                "service1_title": "Massothérapie",
-                "service1_desc": "Services de massage thérapeutique professionnel pour relaxation et guérison",
-                "service2_title": "Consultation Médicale",
-                "service2_desc": "Prenez rendez-vous avec des professionnels de santé certifiés",
-                "service3_title": "Support Nutritionnel",
-                "service3_desc": "Plans nutritionnels personnalisés et conseils diététiques",
-                "service4_title": "Programmes de Bien-être",
-                "service4_desc": "Programmes de bien-être complets pour une santé holistique",
-                
-                // Business
-                "business_tag": "Opportunité d'Affaires",
-                "business_title": "Construisez Votre ",
-                "business_title_highlight": "Entreprise à Succès",
-                "business_title_suffix": " Avec Nous",
-                "business_description": "Rejoignez notre réseau de vente directe et gagnez tout en promouvant la santé et le bien-être. Nous fournissons une formation complète, un support marketing et un modèle d'affaires éprouvé.",
-                
-                // Benefits
-                "benefit1_title": "Potentiel de Gains Élevé",
-                "benefit1_desc": "Revenus illimités grâce aux commissions et bonus",
-                "benefit2_title": "Construisez Votre Réseau",
-                "benefit2_desc": "Créez votre propre équipe et gagnez de leur succès",
-                "benefit3_title": "Reconnaissance & Récompenses",
-                "benefit3_desc": "Atteignez des jalons et soyez récompensé",
-                "benefit4_title": "Horaire Flexible",
-                "benefit4_desc": "Travaillez de n'importe où, fixez vos propres heures",
-                
-                // Stats
-                "stats_title": "Le Succès de Notre Réseau",
-                "stat1_label": "Partenaires Actifs",
-                "stat2_label": "Paiements Totaux",
-                "stat3_label": "Pays",
-                "stat4_label": "Support",
-                
-                // USSD
-                "ussd_title": "Accès Rapide via USSD",
-                "ussd_label": "Menu Principal",
-                "ussd_description": "Commandez des produits, réservez des services et gérez votre compte directement depuis votre téléphone",
-                
-                // Footer
-                "footer_description": "Révolutionner la santé et le bien-être grâce à des produits premium, des solutions innovantes et un réseau de vente directe mondial.",
-                "footer_links": "Liens Rapides",
-                "footer_contact": "Contactez-nous",
-                "footer_newsletter": "Bulletin d'information",
-                "newsletter_description": "Abonnez-vous à notre newsletter pour des conseils santé et des mises à jour.",
-                "contact_address": "123 Rue du Bien-être, Ville Santé, HC 12345",
-                "placeholder_email": "Votre email",
-                "footer_rights": "Tous droits réservés.",
-                "footer_privacy": "Politique de Confidentialité",
-                "footer_terms": "Conditions d'Utilisation",
-                "footer_cookies": "Politique des Cookies"
-            },
-            
-            rw: {
-                // Navigation
-                "company_name": "Isoko Life",
-                "company_tag": "Center Ltd",
-                "nav_home": "Ahabanza",
-                "nav_products": "Ibicuruzwa",
-                "nav_services": "Serivisi",
-                "nav_doctor": "Dokoteri",
-                "nav_business": "Ubucuruzi",
-                "nav_contact": "Twandikire",
-                
-                // Buttons
-                "btn_login": "Injira",
-                "btn_register": "Iyandikishe",
-                "btn_join": "Uzwe",
-                "btn_products": "Reba Ibicuruzwa",
-                "btn_doctor": "Kira Dokoteri",
-                "btn_add_to_cart": "Ongeraho",
-                "btn_learn_more": "Menya Birenzeho",
-                "btn_learn_earning": "Menya Birenzeho Kubyo Ushobora Gusarura",
-                "btn_try_now": "Gerageza Nonaha",
-                "btn_subscribe": "Iyandikishe",
-                
-                // Hero Section
-                "hero_trusted": "Yizewe n'Abakiriya 10,000+",
-                "hero_title": "Hindura ",
-                "hero_title_highlight": "Ubuzima & Kubana neza",
-                "hero_title_suffix": " Urwego",
-                "hero_description": "Menya ibyo koresha byiza, imiti y'ibimera, ibyuma byo kwisiga, n'amasezerwa y'ubuvuzi bikoreshwa muburyo bwihuse kumurongo woherezamo.",
-                "feature_quality": "Ubwiza Burahamya",
-                "feature_shipping": "Kohereza ku buntu",
-                "feature_guarantee": "Garanti yo Gusubiza Amafaranga",
-                "hero_image_title": "Kubana neza kuri Kamere",
-                "hero_image_subtitle": "Ibikoresho byiza & amasezerwa",
-                
-                // Slogans
-                "slogan1": "Guhindura Ubuzima & Kubana neza",
-                "slogan2": "Ibikoresho byiza kugirango ube mubuzima bwiza",
-                "slogan3": "Inzira yawe yo Kubana neza kuri Kamere",
-                "slogan4": "Ihindurangengo mubintu byose",
-                
-                // Products
-                "products_title": "Ibicuruzwa Byatangajwe",
-                "products_subtitle": "Menya ibyo dushyiraho byiza mubikoresho byubuzima, ibyuma byo kwisiga nibikoresho byo kubana neza",
-                "category_supplement": "Ibikoresho",
-                "category_cosmetic": "Ibyuma byo kwisiga",
-                "category_wellness": "Kubana neza",
-                
-                // Badges
-                "badge_bestseller": "Byacurijwe cyane",
-                "badge_new": "Gishya",
-                "badge_premium": "Byiza cyane",
-                "badge_popular": "Bikunzwe",
-                
-                // Product Names & Descriptions
-                "product1_name": "Immune Booster Pro",
-                "product1_desc": "Uburyo bwo kugira urwego rwiza rwo kurwanya indwara",
-                "product2_name": "Herbal Glow Cream",
-                "product2_desc": "Imyeshyo yubuhanga bugenza ubukana",
-                "product3_name": "Energy Vitality Capsules",
-                "product3_desc": "Gushishikariza ingufu no kuba mubuzima",
-                "product4_name": "Wellness Massage Oil",
-                "product4_desc": "Amavuta yubuvuzi kugirango uhumure",
-                
-                // Services
-                "services_title": "Serivisi z'Ubuzima & Kubana neza",
-                "services_subtitle": "Amasezerwa yubuvuzi yuzuye yateguwe kugirango ube mubuzima burambye",
-                "service1_title": "Ubuhinga bwo Guhumura",
-                "service1_desc": "Amasezerwa yubuvuzi bukora guhumura no kuvura",
-                "service2_title": "Kuvugana na Dokoteri",
-                "service2_desc": "Kira amahugi n'abaganga bafite ibyemezo",
-                "service3_title": "Gushigikira Ibyokurya",
-                "service3_desc": "Gutegekanya ibyokurya nuburyo bwo kurya",
-                "service4_title": "Gahunda zo Kubana neza",
-                "service4_desc": "Gahunda zuzuye zo kubana neza kugirango ube mubuzima bwiza",
-                
-                // Business
-                "business_tag": "Amahirwe yo Gucuruza",
-                "business_title": "Kora ",
-                "business_title_highlight": "Ubucuruzi Bwihagije",
-                "business_title_suffix": " Hamwe natwe",
-                "business_description": "Uzwe urwego rwacu rwoherezamo muburyo bwihuse ukazasamura mu gihe ushinzwe ubuzima nubwiza. Dutanga amahugurwa, inkunga yo gukora ubucuruzi, nuburyo bwo gucuruza bwakunze gukora.",
-                
-                // Benefits
-                "benefit1_title": "Amahirwe yo Gusarura menshi",
-                "benefit1_desc": "Amafaranga menshi atagira urugero ukoresheje gusamura n'ibyo wongeyeho",
-                "benefit2_title": "Kora urwego rwawe",
-                "benefit2_desc": "Kora itsinda ryawe kandi usarure mu byihutirwa naryo",
-                "benefit3_title": "Kuzwi & Kwishimirwa",
-                "benefit3_desc": "Gera kumitunganyirize kandi wishimirwe",
-                "benefit4_title": "Igitegeranyo cy'Igihe",
-                "benefit4_desc": "Kora aho ushaka, tegura amasaha yawe",
-                
-                // Stats
-                "stats_title": "Intsinzi y'Urwego rwacu",
-                "stat1_label": "Abafatanyabikorwa",
-                "stat2_label": "Amafaranga Yakabije",
-                "stat3_label": "Ibihugu",
-                "stat4_label": "Gufasha",
-                
-                // USSD
-                "ussd_title": "Kwinjira vuba ukoresheje USSD",
-                "ussd_label": "Menu Nyamukuru",
-                "ussd_description": "Tegeka ibicuruzwa, kira serivisi, ufate konti yawe ukoresheje telefoni yawe",
-                
-                // Footer
-                "footer_description": "Guhindura ubuzima nubwiza binyuze mubikoresho byiza, ibisubizo byihuse, n'urwego rwoherezamo muburyo bwihuse ku isi yose.",
-                "footer_links": "Ihuriro ryihuse",
-                "footer_contact": "Twandikire",
-                "footer_newsletter": "Icyegeranyo",
-                "newsletter_description": "Iyandikishe kuri icyegeranyo cyacu kugirango umenye inama z'ubuzima n'ibyihutiye.",
-                "contact_address": "123 Wellness Street, Health City, HC 12345",
-                "placeholder_email": "Email yawe",
-                "footer_rights": "Amahoro yose ari yo.",
-                "footer_privacy": "Politiki yo kubika amakuru",
-                "footer_terms": "Amasezeranya yo gukoresha",
-                "footer_cookies": "Politiki ya Cookies"
-            }
-        };
+  <!-- ===== MAINTENANCE + RISK ===== -->
+  <section style="background:#f1f5f9;">
+    <div class="container grid-2">
+      <div class="card">
+        <h3><i class="fas fa-tools"></i> Maintenance requests</h3>
+        <div style="margin-top:1rem;"><span class="timeline-dot" style="background:#f59e0b;"></span> Plumbing · urgent <span style="float:right;">today</span></div>
+        <div style="margin-top:0.8rem;"><span class="timeline-dot" style="background:#10b981;"></span> Electricity · in progress <span style="float:right;">yesterday</span></div>
+        <div style="margin-top:0.8rem;"><span class="timeline-dot" style="background:#ef4444;"></span> Roof leak · high <span style="float:right;">2d ago</span></div>
+        <button class="btn" style="margin-top:1.5rem; width:100%;" onclick="showModal('maintenance')">+ New request</button>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-brain"></i> Tenant risk score <span style="font-size:0.7rem; font-weight:400; color:#64748b;">(illustrative)</span></h3>
+        <div style="display:flex; gap:1rem; margin:1rem 0;"><span>Payment history</span> <span class="badge" style="background:#10b981;">Excellent</span></div>
+        <div><span>Trust score</span> <span style="float:right; font-weight:700;">92%</span></div>
+        <div><span>Late payments</span> <span style="float:right;">0</span></div>
+        <div><span>Lease duration</span> <span style="float:right;">18 mo</span></div>
+        <div style="border-top:1px solid #e2e8f0; margin-top:1rem; padding-top:1rem;"><i class="fas fa-info-circle"></i> Scores are conceptual, not real financial data.</div>
+      </div>
+    </div>
+  </section>
 
-        // Current language
-        let currentLang = 'en';
+  <!-- ===== MAP ===== -->
+  <section>
+    <div class="container">
+      <h3><i class="fas fa-map-pin"></i> Properties across Rwanda</h3>
+      <div class="map-svg" style="margin-top:1rem; position:relative;" onclick="showModal('map')">
+        <i class="fas fa-map-marked-alt" style="font-size:3rem;"></i>  <span style="margin-left:0.8rem;">Kigali · 18 properties</span>
+        <span style="position:absolute; bottom:20px; right:30px; background:white; padding:0.2rem 1rem; border-radius:40px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">Northern · 9</span>
+        <span style="position:absolute; top:30px; left:30px; background:white; padding:0.2rem 1rem; border-radius:40px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">Western · 12</span>
+      </div>
+    </div>
+  </section>
 
-        // Set current year in footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container grid-4">
+      <div><h4>InzuLink Rwanda</h4><p style="font-size:0.9rem; margin-top:0.5rem;">Full-stack demo · interactive prototype</p></div>
+      <div><h5>Product</h5><div>Features</div><div>Pricing</div><div>Integrations</div></div>
+      <div><h5>Company</h5><div>About</div><div>Careers</div><div>Contact</div></div>
+      <div><h5>Legal</h5><div>Terms</div><div>Privacy</div><div>Cookies</div></div>
+    </div>
+    <div class="container" style="border-top:1px solid #2d4057; margin-top:2rem; padding-top:2rem; text-align:center; font-size:0.9rem;">© 2026 InzuLink · full-stack demonstration</div>
+  </footer>
 
-        // Translation function
-        function translatePage(lang) {
-            currentLang = lang;
-            
-            // Update all elements with data-i18n attribute
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    // Special handling for hero title with highlight
-                    if (key === 'hero_title' && element.tagName === 'H1') {
-                        const highlightText = translations[lang]['hero_title_highlight'] || '';
-                        const suffixText = translations[lang]['hero_title_suffix'] || '';
-                        element.innerHTML = `${translations[lang][key]}<span class="highlight"> ${highlightText}</span>${suffixText}`;
-                    }
-                    // Special handling for business title with highlight
-                    else if (key === 'business_title' && element.tagName === 'H2') {
-                        const highlightText = translations[lang]['business_title_highlight'] || '';
-                        const suffixText = translations[lang]['business_title_suffix'] || '';
-                        element.innerHTML = `${translations[lang][key]}<span class="highlight"> ${highlightText}</span>${suffixText}`;
-                    }
-                    // Regular text elements
-                    else if (element.tagName === 'INPUT' && element.type === 'email') {
-                        element.placeholder = translations[lang][key];
-                    } else {
-                        element.textContent = translations[lang][key];
-                    }
-                }
-            });
-            
-            // Update slogans array for rotation
-            updateSlogans(lang);
-            
-            // Update active language button
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                if (btn.getAttribute('data-lang') === lang) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-            });
-            
-            // Save language preference to localStorage
-            localStorage.setItem('isoko_lang', lang);
-            
-            // Update HTML lang attribute
-            document.documentElement.lang = lang;
-            
-            // Show language change notification
-            showLanguageToast(lang);
+  <!-- ===== FLOATING REMINDER ===== -->
+  <div class="floating-reminder card" style="padding:0.8rem 1.5rem; background:white; box-shadow:0 12px 30px rgba(0,0,0,0.15); border-radius:60px;" onclick="showModal('reminders')">
+    <i class="fas fa-bell" style="color:#0f8a5f;"></i> <span style="font-weight:500;">2 reminders</span>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // FULL STACK DEMO SYSTEM - Complete JavaScript
+    // ============================================================
+    (function() {
+      // ---------- Dark Mode ----------
+      document.getElementById('darkModeToggle').addEventListener('click', function(){
+        document.body.classList.toggle('dark-mode');
+        this.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      });
+
+      // ---------- Rwanda Administrative Data ----------
+      const rwandaData = {
+        provinces: {
+          'Kigali': { districts: { 'Gasabo': { sectors: { 'Remera': ['Rugando','Kiyovu','Gishushu'], 'Kimihurura': ['Kacyiru','Rukiri'] } }, 'Nyarugenge': { sectors: { 'Kiyovu': ['Kiyovu','Rwampara'], 'Nyamirambo': ['Nyamirambo','Muhima'] } } } },
+          'Northern': { districts: { 'Musanze': { sectors: { 'Musanze': ['Musanze','Cyabararika'], 'Nkotsi': ['Nkotsi','Muko'] } }, 'Burera': { sectors: { 'Kagogo': ['Kagogo','Butaro'] } } } },
+          'Southern': { districts: { 'Huye': { sectors: { 'Ngoma': ['Ngoma','Kimisagara'], 'Tumba': ['Tumba','Ruhuha'] } }, 'Nyanza': { sectors: { 'Nyanza': ['Nyanza','Muyira'] } } } },
+          'Eastern': { districts: { 'Bugesera': { sectors: { 'Gashora': ['Gashora','Rilima'], 'Mayange': ['Mayange','Nyamata'] } }, 'Kayonza': { sectors: { 'Kayonza': ['Kayonza','Mukarange'] } } } },
+          'Western': { districts: { 'Rubavu': { sectors: { 'Gisenyi': ['Gisenyi','Rubavu'], 'Nyundo': ['Nyundo','Mudende'] } }, 'Karongi': { sectors: { 'Gitesi': ['Gitesi','Bishya'] } } } }
         }
+      };
 
-        // Update slogans for current language
-        function updateSlogans(lang) {
-            slogans = [
-                translations[lang]['slogan1'] || "Revolutionizing Health & Wellness",
-                translations[lang]['slogan2'] || "Premium Supplements for Better Living",
-                translations[lang]['slogan3'] || "Your Path to Natural Wellness",
-                translations[lang]['slogan4'] || "Innovation in Every Product"
-            ];
+      // Populate search selects
+      const provSelect = document.getElementById('province');
+      const distSelect = document.getElementById('district');
+      const sectSelect = document.getElementById('sector');
+      const cellSelect = document.getElementById('cell');
+
+      function populateProvinces() {
+        provSelect.innerHTML = '<option value="">Province</option>';
+        Object.keys(rwandaData.provinces).forEach(p => {
+          provSelect.innerHTML += `<option value="${p}">${p}</option>`;
+        });
+      }
+      populateProvinces();
+
+      provSelect.addEventListener('change', function() {
+        distSelect.innerHTML = '<option value="">District</option>';
+        sectSelect.innerHTML = '<option value="">Sector</option>';
+        cellSelect.innerHTML = '<option value="">Cell</option>';
+        const province = this.value;
+        if (province && rwandaData.provinces[province]) {
+          const dists = rwandaData.provinces[province].districts;
+          Object.keys(dists).forEach(d => {
+            distSelect.innerHTML += `<option value="${d}">${d}</option>`;
+          });
         }
+      });
 
-        // Show language change toast notification
-        function showLanguageToast(lang) {
-            const langNames = {
-                'en': 'English',
-                'fr': 'Français',
-                'rw': 'Kinyarwanda'
-            };
-            
-            // Remove existing toast
-            const existingToast = document.querySelector('.lang-toast');
-            if (existingToast) existingToast.remove();
-            
-            // Create toast
-            const toast = document.createElement('div');
-            toast.className = 'lang-toast';
-            toast.innerHTML = `
-                <i class="fas fa-language"></i>
-                <span>Language changed to ${langNames[lang]}</span>
-            `;
-            
-            document.body.appendChild(toast);
-            
-            // Show toast
-            setTimeout(() => toast.classList.add('show'), 100);
-            
-            // Hide toast after 3 seconds
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+      distSelect.addEventListener('change', function() {
+        sectSelect.innerHTML = '<option value="">Sector</option>';
+        cellSelect.innerHTML = '<option value="">Cell</option>';
+        const province = provSelect.value;
+        const district = this.value;
+        if (province && district && rwandaData.provinces[province]?.districts[district]) {
+          const sectors = rwandaData.provinces[province].districts[district].sectors;
+          Object.keys(sectors).forEach(s => {
+            sectSelect.innerHTML += `<option value="${s}">${s}</option>`;
+          });
         }
+      });
 
-        // Slogan rotation
-        let slogans = [];
-        let currentSloganIndex = 0;
-
-        function rotateSlogan() {
-            if (slogans.length > 0) {
-                currentSloganIndex = (currentSloganIndex + 1) % slogans.length;
-                const sloganElement = document.querySelector('.slogan');
-                if (sloganElement) {
-                    sloganElement.textContent = slogans[currentSloganIndex];
-                }
-            }
+      sectSelect.addEventListener('change', function() {
+        cellSelect.innerHTML = '<option value="">Cell</option>';
+        const province = provSelect.value;
+        const district = distSelect.value;
+        const sector = this.value;
+        if (province && district && sector && rwandaData.provinces[province]?.districts[district]?.sectors[sector]) {
+          const cells = rwandaData.provinces[province].districts[district].sectors[sector];
+          cells.forEach(c => {
+            cellSelect.innerHTML += `<option value="${c}">${c}</option>`;
+          });
         }
+      });
 
-        // Initialize slogans
-        updateSlogans(currentLang);
+      // ---------- Property Data ----------
+      const properties = [
+        { id:1, title:'Modern Villa in Kigali', price:'₣ 1,200,000', beds:4, baths:3, parking:2, img:'https://placehold.co/600x400/0f8a5f/white?text=Kigali+Villa', rating:4.9, status:'occupied' },
+        { id:2, title:'Rwanda Green Estate', price:'₣ 850,000', beds:3, baths:2, parking:1, img:'https://placehold.co/600x400/2563eb/white?text=Green+Estate', rating:4.7, status:'vacant' },
+        { id:3, title:'Lake Kivu View', price:'₣ 2,100,000', beds:5, baths:4, parking:3, img:'https://placehold.co/600x400/f59e0b/white?text=Lake+Kivu', rating:4.8, status:'occupied' },
+        { id:4, title:'Musanze Modern', price:'₣ 620,000', beds:2, baths:1, parking:1, img:'https://placehold.co/600x400/10b981/white?text=Musanze', rating:4.5, status:'vacant' },
+        { id:5, title:'Kicukiro Apartments', price:'₣ 450,000', beds:2, baths:1, parking:0, img:'https://placehold.co/600x400/0f8a5f/white?text=Kicukiro', rating:4.3, status:'occupied' },
+        { id:6, title:'Bugesera Smart House', price:'₣ 780,000', beds:3, baths:2, parking:2, img:'https://placehold.co/600x400/2563eb/white?text=Bugesera', rating:4.6, status:'vacant' }
+      ];
 
-        // Start slogan rotation every 3 seconds
-        setInterval(rotateSlogan, 3000);
+      let currentFiltered = [...properties];
 
-        // Mobile menu toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
+      function renderHouses(list) {
+        const grid = document.getElementById('houseGrid');
+        grid.innerHTML = '';
+        (list || properties).forEach(h => {
+          const statusBadge = h.status === 'occupied' 
+            ? '<span class="badge" style="background:#10b981;">Occupied</span>' 
+            : '<span class="badge" style="background:#f59e0b;">Vacant</span>';
+          grid.innerHTML += `<div class="card house-card">
+            <img src="${h.img}" alt="${h.title}" loading="lazy">
+            <div style="display:flex; justify-content:space-between; margin:0.8rem 0 0.2rem;">
+              <strong>${h.title}</strong> <span class="price">${h.price}</span>
+            </div>
+            <div style="display:flex; gap:1rem; color:#64748b; font-size:0.9rem;">
+              <span><i class="fas fa-bed"></i> ${h.beds}</span>
+              <span><i class="fas fa-bath"></i> ${h.baths}</span>
+              <span><i class="fas fa-car"></i> ${h.parking}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:0.8rem;">
+              <span><i class="fas fa-star" style="color:#f59e0b;"></i> ${h.rating}</span>
+              <span>${statusBadge}</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
+              <button class="btn" style="flex:1; padding:0.5rem;" onclick="showModal('property', ${h.id})"><i class="fas fa-eye"></i> View</button>
+              <button class="btn btn-secondary" style="flex:1; padding:0.5rem;" onclick="showModal('booking', ${h.id})"><i class="fas fa-calendar-check"></i> Book</button>
+            </div>
+          </div>`;
+        });
+      }
+      renderHouses(properties);
 
-        if (menuToggle && navLinks) {
-            menuToggle.addEventListener('click', () => {
-                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-                if (navLinks.style.display === 'flex') {
-                    navLinks.style.flexDirection = 'column';
-                    navLinks.style.position = 'absolute';
-                    navLinks.style.top = '100%';
-                    navLinks.style.left = '0';
-                    navLinks.style.right = '0';
-                    navLinks.style.backgroundColor = 'white';
-                    navLinks.style.padding = '20px';
-                    navLinks.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
-                    navLinks.style.gap = '15px';
-                    navLinks.style.zIndex = '1000';
-                }
-            });
+      // ---------- Search ----------
+      document.getElementById('searchBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const prov = provSelect.value;
+        const dist = distSelect.value;
+        const sect = sectSelect.value;
+        const cell = cellSelect.value;
+        let filtered = properties;
+        if (prov) {
+          // Simple filter: if Kigali show all, else filter by id parity (demo)
+          if (prov === 'Kigali') filtered = properties;
+          else if (prov === 'Northern') filtered = properties.filter(h => h.id % 2 === 0);
+          else if (prov === 'Southern') filtered = properties.filter(h => h.id % 2 !== 0);
+          else filtered = properties.slice(0, 3);
         }
+        if (dist) {
+          // additional demo filter
+          filtered = filtered.filter(h => h.id <= 4);
+        }
+        currentFiltered = filtered;
+        renderHouses(filtered);
+        showToast(`Found ${filtered.length} properties`);
+      });
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 120, // Adjusted for language switcher
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    if (window.innerWidth <= 768 && navLinks) {
-                        navLinks.style.display = 'none';
-                    }
-                }
-            });
-        });
+      // ---------- Dashboard Stats ----------
+      const total = properties.length;
+      const occupied = properties.filter(h => h.status === 'occupied').length;
+      const vacant = properties.filter(h => h.status === 'vacant').length;
+      const revenue = 2840000;
+      document.getElementById('totalHouses').textContent = total;
+      document.getElementById('occupiedHouses').textContent = occupied;
+      document.getElementById('vacantHouses').textContent = vacant;
+      document.getElementById('monthlyRevenue').textContent = '₣ ' + revenue.toLocaleString();
 
-        // Add to cart functionality
-        document.querySelectorAll('.btn-add-to-cart').forEach(button => {
-            button.addEventListener('click', function() {
-                const productCard = this.closest('.product-card');
-                const productName = productCard.querySelector('h3').textContent;
-                
-                // Get translated alert message
-                const alertMsg = {
-                    'en': `Added "${productName}" to cart!`,
-                    'fr': `"${productName}" ajouté au panier !`,
-                    'rw': `"${productName}" yongewe mu biguzwe!`
-                };
-                
-                alert(alertMsg[currentLang] || alertMsg['en']);
-                
-                // Animation
-                const originalHTML = this.innerHTML;
-                const addedText = {
-                    'en': '<i class="fas fa-check"></i> Added!',
-                    'fr': '<i class="fas fa-check"></i> Ajouté!',
-                    'rw': '<i class="fas fa-check"></i> Yashyizweho!'
-                };
-                
-                this.innerHTML = addedText[currentLang] || addedText['en'];
-                this.style.backgroundColor = '#4CAF50';
-                
-                setTimeout(() => {
-                    this.innerHTML = originalHTML;
-                    this.style.backgroundColor = '';
-                }, 2000);
-            });
-        });
+      // ---------- Charts ----------
+      new Chart(document.getElementById('incomeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+          datasets: [{ label: 'Revenue (₣)', data: [2.1,2.4,2.8,2.6,3.0,2.84], backgroundColor: '#0f8a5f', borderRadius: 8 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+      new Chart(document.getElementById('occupancyChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Occupied', 'Vacant'],
+          datasets: [{ data: [occupied, vacant], backgroundColor: ['#10b981','#e2e8f0'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
 
-        // Try USSD button
-        document.querySelector('.btn-try-ussd')?.addEventListener('click', function() {
-            const alertMsg = {
-                'en': 'Simulating USSD code *123#\n\nIn a real implementation, this would initiate a USSD session.',
-                'fr': 'Simulation du code USSD *123#\n\nDans une implémentation réelle, cela initierait une session USSD.',
-                'rw': 'Kugereranya kode ya USSD *123#\n\nMubikorwa byukuri, ibi bizatanga umwanya wa USSD.'
-            };
-            
-            alert(alertMsg[currentLang] || alertMsg['en']);
-        });
+      // ---------- Tab Switching ----------
+      window.switchTab = function(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#landlordTab, #tenantTab, #adminTab').forEach(t => t.classList.add('hidden'));
+        if (tab === 'landlord') {
+          document.querySelector('.tab-btn:first-child').classList.add('active');
+          document.getElementById('landlordTab').classList.remove('hidden');
+        } else if (tab === 'tenant') {
+          document.querySelectorAll('.tab-btn')[1].classList.add('active');
+          document.getElementById('tenantTab').classList.remove('hidden');
+        } else if (tab === 'admin') {
+          document.querySelectorAll('.tab-btn')[2].classList.add('active');
+          document.getElementById('adminTab').classList.remove('hidden');
+        }
+      };
 
-        // Newsletter form submission
-        document.querySelector('.newsletter-form')?.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = this.querySelector('input[type="email"]').value;
-            
-            if (email) {
-                const alertMsg = {
-                    'en': `Thank you for subscribing with: ${email}\nYou'll receive health tips and updates soon!`,
-                    'fr': `Merci de vous être abonné avec: ${email}\nVous recevrez bientôt des conseils santé et des mises à jour !`,
-                    'rw': `Murakoze kwiyandikisha na: ${email}\nUzabona inama z'ubuzima n'ibyihutiye vuba!`
-                };
-                
-                alert(alertMsg[currentLang] || alertMsg['en']);
-                this.reset();
-            }
-        });
+      // ---------- Toast System ----------
+      window.showToast = function(message, type = '') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast ' + type;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+      };
 
-        // Button hover effects
-        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-outline').forEach(button => {
-            button.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-2px)';
-            });
-            
-            button.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
-            });
-        });
+      // ---------- Modal System ----------
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalContent = document.getElementById('modalContent');
 
-        // Product card hover effects
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-10px)';
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
-            });
-        });
+      window.showModal = function(type, id) {
+        const property = properties.find(p => p.id === id) || properties[0];
+        let content = '';
+        switch(type) {
+          case 'signin':
+            content = `<h3>Sign in</h3><p>Demo authentication simulation.</p>
+              <input type="text" placeholder="Email" value="demo@inzulink.rw">
+              <input type="password" placeholder="Password" value="password123">
+              <button class="btn" onclick="closeModal(); showToast('Signed in successfully!', 'success')">Sign in</button>`;
+            break;
+          case 'property':
+            content = `<h3>${property.title}</h3>
+              <img src="${property.img}" style="width:100%; border-radius:24px; margin:1rem 0;">
+              <p><strong>Price:</strong> ${property.price}</p>
+              <p><strong>Bedrooms:</strong> ${property.beds} · <strong>Bathrooms:</strong> ${property.baths} · <strong>Parking:</strong> ${property.parking}</p>
+              <p><strong>Status:</strong> ${property.status}</p>
+              <p><strong>Rating:</strong> ${property.rating} ★</p>
+              <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+                <button class="btn" onclick="closeModal(); showToast('Booking initiated!', 'success')">Book visit</button>
+                <button class="btn btn-secondary" onclick="closeModal(); showToast('Added to favorites', 'success')">❤️ Save</button>
+              </div>`;
+            break;
+          case 'booking':
+            content = `<h3>Book a visit - ${property.title}</h3>
+              <label>Date</label><input type="date" value="2026-08-15">
+              <label>Time</label><select><option>10:00</option><option>14:00</option><option>16:00</option></select>
+              <label>Message</label><textarea placeholder="Any special requests?">I'd like to see the garden and parking.</textarea>
+              <button class="btn" onclick="closeModal(); showToast('✅ Visit booked! Confirmation sent.', 'success')">Confirm booking</button>`;
+            break;
+          case 'payment':
+            content = `<h3>💳 Make payment</h3>
+              <p><strong>Property:</strong> ${property.title}</p>
+              <p><strong>Amount:</strong> ${property.price}</p>
+              <label>Payment method</label>
+              <select id="paymentMethod">
+                <option>MTN MoMo</option><option>Airtel Money</option>
+                <option>Visa</option><option>Mastercard</option>
+                <option>Bank of Kigali</option><option>Equity Bank</option>
+              </select>
+              <button class="btn" onclick="processPayment()">Pay now</button>
+              <p style="font-size:0.8rem; color:#64748b; margin-top:0.5rem;">Simulated payment — no real transaction</p>`;
+            break;
+          case 'maintenance':
+            content = `<h3>🔧 New maintenance request</h3>
+              <label>Issue type</label>
+              <select><option>Plumbing</option><option>Electricity</option><option>Roof</option><option>Painting</option><option>Other</option></select>
+              <label>Priority</label>
+              <select><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+              <label>Description</label>
+              <textarea placeholder="Describe the issue...">The bathroom faucet is leaking.</textarea>
+              <button class="btn" onclick="closeModal(); showToast('✅ Maintenance request submitted!', 'success')">Submit</button>`;
+            break;
+          case 'addProperty':
+            content = `<h3>🏠 Add new property</h3>
+              <input type="text" placeholder="Property title" value="New Property">
+              <input type="text" placeholder="Price" value="₣ 500,000">
+              <input type="text" placeholder="Bedrooms" value="3">
+              <input type="text" placeholder="Bathrooms" value="2">
+              <button class="btn" onclick="closeModal(); showToast('✅ Property added!', 'success')">Add property</button>`;
+            break;
+          case 'integration':
+            content = `<h3>🔮 Future integration</h3>
+              <p>This is a concept for future development. It would connect with external services subject to legal agreements and regulatory approval.</p>
+              <p style="color:#64748b; margin-top:1rem;">Not yet operational — shown for demonstration purposes.</p>
+              <button class="btn" onclick="closeModal()">Close</button>`;
+            break;
+          case 'reminders':
+            content = `<h3>🔔 Reminders</h3>
+              <div style="padding:0.5rem; border-left:3px solid #f59e0b; margin:0.5rem 0;">Rent due tomorrow: Kigali Villa</div>
+              <div style="padding:0.5rem; border-left:3px solid #ef4444; margin:0.5rem 0;">Rent overdue: Green Estate (2 days)</div>
+              <div style="padding:0.5rem; border-left:3px solid #10b981; margin:0.5rem 0;">Payment received: Lake Kivu View</div>
+              <button class="btn" onclick="closeModal()">Dismiss</button>`;
+            break;
+          case 'map':
+            content = `<h3>🗺️ Rwanda Map</h3>
+              <p>Interactive map showing property locations across Rwanda.</p>
+              <div style="background:#d9e2ef; border-radius:24px; height:200px; display:flex; align-items:center; justify-content:center; margin:1rem 0;">
+                <i class="fas fa-map-marked-alt" style="font-size:3rem; color:#0f8a5f;"></i> <span style="margin-left:1rem;">42 properties nationwide</span>
+              </div>
+              <p><strong>Kigali:</strong> 18 properties · <strong>Northern:</strong> 9 · <strong>Southern:</strong> 7 · <strong>Eastern:</strong> 5 · <strong>Western:</strong> 3</p>
+              <button class="btn" onclick="closeModal()">Close</button>`;
+            break;
+          case 'properties':
+            content = `<h3>All properties (${properties.length})</h3>
+              ${properties.map(p => `<div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #e2e8f0;">
+                <span>${p.title}</span><span>${p.price}</span><span class="badge" style="background:${p.status === 'occupied' ? '#10b981' : '#f59e0b'}">${p.status}</span>
+              </div>`).join('')}
+              <button class="btn" onclick="closeModal()">Close</button>`;
+            break;
+          default:
+            content = `<h3>Interactive Demo</h3><p>This is a simulated interaction.</p><button class="btn" onclick="closeModal()">Close</button>`;
+        }
+        modalContent.innerHTML = content;
+        modalOverlay.classList.add('active');
+      };
 
-        // Register button
-        document.querySelector('.btn-register')?.addEventListener('click', function() {
-            const alertMsg = {
-                'en': 'Redirecting to registration page...\n\nIn a full implementation, this would open a registration form.',
-                'fr': 'Redirection vers la page d\'inscription...\n\nDans une implémentation complète, cela ouvrirait un formulaire d\'inscription.',
-                'rw': 'Kuyobora kurupapuro rwo kwiyandikisha...\n\nMubikorwa byuzuye, ibi bizafungura ifishi yo kwiyandikisha.'
-            };
-            
-            alert(alertMsg[currentLang] || alertMsg['en']);
-        });
+      window.processPayment = function() {
+        const method = document.getElementById('paymentMethod')?.value || 'MTN MoMo';
+        closeModal();
+        showToast(`💳 Processing ${method} payment...`, '');
+        setTimeout(() => {
+          showToast(`✅ Payment of ₣1,200,000 successful! Receipt sent.`, 'success');
+        }, 1500);
+      };
 
-        // Login button  
-        document.querySelector('.btn-login')?.addEventListener('click', function() {
-            const alertMsg = {
-                'en': 'Redirecting to login page...\n\nIn a full implementation, this would open a login form.',
-                'fr': 'Redirection vers la page de connexion...\n\nDans une implémentation complète, cela ouvrirait un formulaire de connexion.',
-                'rw': 'Kuyobora kurupapuro rwo kwinjira...\n\nMubikorwa byuzuye, ibi bizafungura ifishi yo kwinjira.'
-            };
-            
-            alert(alertMsg[currentLang] || alertMsg['en']);
-        });
+      window.closeModal = function() {
+        modalOverlay.classList.remove('active');
+      };
 
-        // Language switcher buttons
-        document.querySelectorAll('.lang-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                const lang = this.getAttribute('data-lang');
-                if (lang && translations[lang]) {
-                    translatePage(lang);
-                }
-            });
-        });
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+      });
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Isoko Life Center website loaded successfully!');
-            
-            // Load saved language preference
-            const savedLang = localStorage.getItem('isoko_lang');
-            if (savedLang && translations[savedLang]) {
-                translatePage(savedLang);
-            } else {
-                // Default to English
-                translatePage('en');
-            }
-            
-            // Adjust nav on scroll
-            window.addEventListener('scroll', function() {
-                const navbar = document.querySelector('.navbar');
-                if (navbar) {
-                    if (window.scrollY > 50) {
-                        navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                    } else {
-                        navbar.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
-                    }
-                }
-            });
-        });
-    </script>
+      // ---------- Tour ----------
+      window.startTour = function() {
+        showToast('🚀 Welcome to InzuLink! Follow the tour.');
+        setTimeout(() => {
+          document.querySelector('.search-box').scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+        setTimeout(() => {
+          showToast('🔍 Search for properties using the filters above.', '');
+        }, 1500);
+        setTimeout(() => {
+          showToast('🏠 Explore property cards and book visits.', '');
+        }, 3500);
+        setTimeout(() => {
+          showToast('📊 Check the dashboard for insights.', '');
+        }, 5500);
+      };
+
+      // ---------- Animated Counters ----------
+      function animateCounters() {
+        const props = document.getElementById('statProperties');
+        const tenants = document.getElementById('statTenants');
+        const revenue = document.getElementById('statRevenue');
+        let p = 0, t = 0, r = 0;
+        const interval = setInterval(() => {
+          if (p < 2400) { p += 60; props.textContent = p + '+'; }
+          if (t < 1800) { t += 45; tenants.textContent = t + ''; }
+          if (r < 8200) { r += 205; revenue.textContent = '₣ ' + r + 'M'; }
+          if (p >= 2400 && t >= 1800 && r >= 8200) clearInterval(interval);
+        }, 20);
+      }
+      animateCounters();
+
+      // ---------- Global expose for inline onclick ----------
+      window.showToast = showToast;
+      window.closeModal = closeModal;
+      window.showModal = showModal;
+      window.processPayment = processPayment;
+      window.startTour = startTour;
+      window.switchTab = switchTab;
+      window.showDashboard = function() {
+        document.getElementById('dashboardSection').scrollIntoView({ behavior: 'smooth' });
+      };
+
+    })();
+  </script>
 </body>
 </html>
