@@ -1,2 +1,2 @@
-# isoko-life-center
-isoko-life-center
+# inzulink-rent-platform
+Rwanda lental platform
